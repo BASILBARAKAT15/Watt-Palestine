@@ -1,10 +1,10 @@
-# واط فلسطين | Watt Palestine
+# Watt Palestine
 
-تطبيق منزلي محلي لتقدير استهلاك الشبكة وفاتورة الكهرباء بالشيكل، وفهم أثر الأجهزة والتعرفة والطاقة الشمسية ومقارنة السيناريوهات. يعمل دون حساب خارجي ودون اتصال بالإنترنت بعد التثبيت. لا يرفع الفواتير أو يشاركها. الروابط الخارجية في شاشة التعرفة اختيارية.
+A local, home-use application for estimating electricity grid consumption and bills in shekels, and understanding the impact of appliances, tariffs, and solar energy, as well as comparing scenarios. It works without an external account and without an internet connection after installation. It does not upload or share bills. The external links on the tariff screen are optional.
 
-## التشغيل في ويندوز
+## Running on Windows
 
-من داخل مجلد المشروع انقر مرتين على `setup.bat` لأول تثبيت ثم `run.bat` للتشغيل المعتاد. يبحث الإعداد عن بيئة موجودة أو Python 3.11 فأحدث ويستطيع استخدام نسخة Python المحلية المرفقة ببيئة العمل. يلزم الإنترنت للتثبيت الأول فقط. شغّل الملف من مساره الجديد بعد إعادة إنشاء البيئة إذا نُقل المشروع إلى جهاز آخر. لا تحتاج لتفعيل البيئة في PowerShell.
+From inside the project folder, double-click `setup.bat` for the first-time installation, then `run.bat` for normal use. The setup process looks for an existing environment or Python 3.11 or later, and can use the local Python copy bundled with the working environment. An internet connection is required only for the initial installation. After recreating the environment, run the file from its new path if the project has been moved to another computer. You do not need to activate the environment in PowerShell.
 
 ```powershell
 cd C:\Users\HP\Downloads\watt
@@ -12,7 +12,7 @@ cd C:\Users\HP\Downloads\watt
 .\run.bat
 ```
 
-إذا كان Python مثبتًا على المسار العام، فهذه الأوامر المكافئة من جذر المشروع.
+If Python is installed on the system-wide PATH, the following equivalent commands can be run from the project root.
 
 ```powershell
 python -m venv .venv
@@ -21,103 +21,103 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
 ```
 
-افتح [الحاسبة](http://127.0.0.1:8000) أو [توثيق API المحلي](http://127.0.0.1:8000/docs). أوقف الخادم بمفتاحي Ctrl+C في نافذته. إذا كان المنفذ مشغولًا تأكد من عدم تشغيل خادم آخر. يحتفظ SQLite بالسجل بين مرات التشغيل. التطبيق لمستخدم محلي واحد، فلا تعرضه على الشبكة أو تشارك قاعدة البيانات. لا تحمّل ملفات Joblib مجهولة المصدر.
+Open the [calculator](http://127.0.0.1:8000) or the [local API documentation](http://127.0.0.1:8000/docs). Stop the server by pressing Ctrl+C in its window. If the port is already in use, make sure another server is not running. SQLite retains the history between runs. The application is intended for one local user; do not expose it to the network or share the database. Do not load Joblib files from unknown sources.
 
-## جولة سريعة
+## Quick tour
 
-1. اختر المحافظة والتجمّع بالاسم العربي أو الإنجليزي. يُظهر البحث المعرّف وحالة التعريب. تظهر بعض الأسماء أكثر من مرة، لذلك تحقق من الرمز.
-2. اختر الشهر والسنة وطول الفترة من 28 إلى 31 يومًا. يبدأ فحص سريان التعرفة في أول يوم من الشهر ويغطي عدد الأيام المحدد، والمدة الابتدائية 30 يومًا. حدّد نوع العداد. أدخل سعر المزوّد أو اختر المرجع التاريخي إن ظهر. يمكن إكمال الحساب الطاقي دون سعر.
-3. اختر طريقة واحدة وأدخل القيم. يتحدث التقدير تلقائيًا. زر الحساب ينقلك إلى النتيجة. تعرض تجربة نابلس مثال المصنف 300 kWh بتعرفة 2025 مع افتراض صفر للضريبة والرسوم لأغراض الشرح فقط.
-4. احفظ التوقع. اختر سجلين للمقارنة أو افتح سجلًا لعرض النتيجة الأصلية. التعديل ثم التحديث يستبدلان السجل بعد إعادة الحساب. فتح السجل وتغيير البيانات ثم حفظ التوقع يصنع نسخة أخرى. التصدير من المحفوظات والطباعة من بطاقة النتيجة.
-5. خط السنة يمثل أحدث تقدير محفوظ لكل شهر في الموقع والسنة نفسيهما مع استبدال الشهر المعروض بالتقدير الحالي. الأشرطة متوسط الأشهر المتاحة في كل فصل من السنة المختارة. الشتاء ديسمبر ويناير وفبراير. افصل سيناريوهات الأسر المختلفة عند التفسير لأن التجميع بالموقع لا يحدد الأسرة. لا توصل الأشهر الناقصة ولا تُملأ بصفر. تُفصل تنبؤات المحاكاة عن غيرها. مرّر المؤشر فوق أجزاء الرسوم للتفاصيل.
+1. Select the governorate and locality by their Arabic or English names. The search results show the ID and translation status. Some names appear more than once, so verify the code.
+2. Select the month, year, and period length from 28 to 31 days. The tariff validity check starts on the first day of the month and covers the specified number of days; the default period is 30 days. Select the meter type. Enter the provider's price or choose the historical reference if one appears. You can complete the energy calculation without a price.
+3. Choose one method and enter the values. The estimate updates automatically. The Calculate button takes you to the result. The Nablus example shows a 300 kWh subscriber at the 2025 tariff, assuming zero tax and fees for illustrative purposes only.
+4. Save the estimate. Select two records to compare, or open a record to view its original result. Editing and then updating replaces the record after recalculation. Opening a record, changing its data, and then saving the estimate creates another copy. Export from the saved records and print from the result card.
+5. The annual line chart represents the latest saved estimate for each month at the same location and year, replacing the displayed month with the current estimate. The bars show the average of the available months in each season of the selected year. Winter is December, January, and February. Interpret different household scenarios separately because grouping by location does not identify a household. Missing months are not interpolated or filled with zero. Simulation predictions are kept separate from other predictions. Hover over chart elements to see details.
 
-## البنية والتقنيات
+## Architecture and technologies
 
-يقدم FastAPI عبر Uvicorn الواجهة والطلبات من المصدر نفسه. تتحقق Pydantic من الحقول وتدعم الأرقام العربية. يقرأ OpenPyXL المصنف ويكتب التقارير، وتخزّن SQLite مدخلات التوقع ونتيجته ومصدر السعر وتوقيته. تُخدم ملفات الواجهة وحدها مع أصول Swagger المحلية. تستخدم الواجهة HTML5 وCSS Grid وFlexbox وJavaScript وSVG وخط Cairo المرخّص محليًا. تستخدم وحدات التدريب Pandas وNumPy وScikit-learn وJoblib.
+FastAPI serves the interface and requests from the same origin. Pydantic validates fields and supports Arabic numerals. OpenPyXL reads the workbook and writes reports, while SQLite stores estimate inputs, results, price sources, and timestamps. The frontend files are served locally, along with local Swagger assets. The interface uses HTML5, CSS Grid, Flexbox, JavaScript, SVG, and the locally licensed Cairo font. The training modules use Pandas, NumPy, Scikit-learn, and Joblib.
 
 ```text
 backend/
-  main.py                 مسارات API وخدمة الواجهة
-  config.py schemas.py    المسارات والنماذج
-  database.py             الحفظ والتصدير
-  prepare.py launch.py    فحص الإعداد والتشغيل
+  main.py                 API routes and frontend service
+  config.py schemas.py    Paths and data models
+  database.py             Storage and export
+  prepare.py launch.py    Setup checks and launch
   services/               data_loader, tariff_service, consumption_service
 frontend/
   index.html style.css app.js charts.js icons.js
-  assets/                 المنزل والشعار والخط ورخصته
+  assets/                 House illustration, logo, font, and its license
 ml/                       preprocessing, train_model, predict, generate_demo_data
-  models/                 ملفات مستقلة للنموذج الحقيقي والعرض
+  models/                 Separate files for the real model and demo model
 data/
-  tariffs/                سجل المصادر وجدول التعرفات
-  processed/              نسخة مرجعية مستقلة من المصنف
-  training/               بيانات المحاكاة
-  history.sqlite3         سجل محلي
+  tariffs/                Source registry and tariff table
+  processed/              Standalone reference copy of the workbook
+  training/               Simulated data
+  history.sqlite3         Local history
 notebooks/                Watt_Palestine_ML.ipynb
-tests/                    اختبارات الخادم والتعلم والمتصفح
+tests/                    Server, machine-learning, and browser tests
 ```
 
-## المصنفات الأصلية
+## Original workbooks
 
-- `Watt_Palestine.xlsx` هو المصدر الأساسي. الصف السادس للعناوين في أوراق PS. تتضمن PS_Calc مثالًا، وPS_Localities دليل المواقع من B إلى L، وPS_Tariffs مرجعي الدفع المسبق، وPS_Bills الفواتير من B إلى U. الأوراق raw_data وcolumns تخص المرجع الأردني فقط.
-- عند الفحص، احتوت PS_Localities على 924 معرفًا فريدًا و902 اسم عربي مختلف في 16 محافظة، منها 84 تجمعًا في نابلس. هناك 756 اسمًا من المصدر و168 تعريبًا تقريبيًا. يتضمن الدليل PCBS17 وHDX19 وقد تتداخل الحدود. لا تُدمج الأسماء المتشابهة. يوجد 747 رمز GEN25 و32 رمز JER25 و145 رمز CHECK. تبقى المعرفات نصًا.
-- لإضافة موقع، احتفظ بالأصل احتياطيًا واستعمل نسخة عمل بالاسم ذاته. أضف صفًا ابتداءً من 7 بمعرّف نصي فريد والمحافظة والاسمين والمنطقة ودليل الأسماء والرمز والسعر المرجعي وحالته وتسمية العرض وحالة التعريب. استخدم CHECK عند غياب التحقق. يربط الخادم H بالرمز B في PS_Tariffs ويقرأ E وG ورابط H، فلا يتطلب نتيجة صيغة I المخزنة. أعد تشغيل الخادم. إن غاب المصنف، يُتاح الحساب اليدوي دون اختيار موقع.
-- فحص `electricity_bills_raw.xlsx` والدفتر المرجعي موثق في [شرح المشروع](PROJECT_EXPLANATION.md). تبقى المراجع الأردنية خارج الحساب والتدريب. كانت PS_Bills فارغة عند الإنشاء.
+- `Watt_Palestine.xlsx` is the primary source. Row 6 contains the headers in the PS sheets. `PS_Calc` contains an example, `PS_Localities` is the locality directory in columns B to L, `PS_Tariffs` contains prepaid tariff references, and `PS_Bills` contains bills in columns B to U. The `raw_data` and `columns` sheets are for the Jordanian reference only.
+- At the time of inspection, `PS_Localities` contained 924 unique IDs and 902 distinct Arabic names across 16 governorates, including 84 localities in Nablus. There are 756 names from the source and 168 approximate translations. The directory includes PCBS17 and HDX19, and their boundaries may overlap. Similar names are not merged. There are 747 GEN25 codes, 32 JER25 codes, and 145 CHECK codes. IDs remain text values.
+- To add a locality, keep the original workbook as a backup and use a working copy with the same name. Add a row starting at row 7 with a unique text ID, governorate, both names, area, name reference, code, reference price and its status, display label, and translation status. Use `CHECK` when verification is missing. The backend maps H to code B in `PS_Tariffs` and reads E, G, and the H link, so it does not require the stored result of formula I. Restart the server. If the workbook is missing, manual calculation remains available without locality selection.
+- Inspection of `electricity_bills_raw.xlsx` and the reference notebook is documented in [Project Explanation](PROJECT_EXPLANATION.md). Jordanian references are excluded from calculations and training. `PS_Bills` was empty when the project was created.
 
-## التعرفة ومصادرها
+## Tariffs and their sources
 
-راجع [سجل المصادر](data/tariffs/tariff_sources.csv) و[الجدول](data/tariffs/verified_tariffs.json). تاريخ المراجعة 30 ديسمبر 2026. لم يتأكد سعر نافذ لجميع المناطق ولا نسبة الضريبة والرسوم الإلزامية. لا تنطبق هذه المراجع على المولدات الخاصة.
+See the [source registry](data/tariffs/tariff_sources.csv) and the [table](data/tariffs/verified_tariffs.json). Review date: December 30, 2026. An effective price has not been confirmed for all areas, nor have the mandatory tax and fee rates. These references do not apply to private generators.
 
-- نشرت [وفا عن سلطة الطاقة في 10 آذار 2025](https://www.wafa.ps/Pages/Details/116651) سعرًا منزليًا مستويًا قبل الضريبة للدفع المسبق، 0.5551 شيكل لكل kWh و0.5057 لأريحا والأغوار. تاريخ النشر لا يحدد بدء التطبيق أو انتهاءه. JER25 يخص أريحا والأغوار. لا يُستخدم السعر العام للقدس أو غزة. تحقّق خصوصًا من الأغوار الشمالية.
-- يورد [معهد ماس، جدول 1 ص 7](https://mas.ps/cached_uploads/download/2025/05/07/special-bulletin-18-arb-1746604680.pdf#page=7) خمس شرائح شهرية عن مجلس التنظيم لعام 2025. خيار POST25 للمقارنة التاريخية ضمن GEN25 فقط. لم يتوفر جدول أريحا الكامل. لذلك تُدخل الشرائح يدويًا في المناطق الأخرى أو يُعرض الاستهلاك وحده.
-- [ملف كهرباء الجنوب](https://selco.ps/files/tarif.pdf) لا يكفي لتحديد النفاذ ونوع العداد وشمول الضريبة. استُبعد من التسعير. لا يُفترض مزوّد بعينه لأي قرية.
+- [WAFA, reporting on the Energy Authority on March 10, 2025](https://www.wafa.ps/Pages/Details/116651), published a flat residential prepaid price before tax of 0.5551 shekels per kWh, and 0.5057 for Jericho and the Jordan Valley. The publication date does not establish when the price took effect or when it expires. `JER25` applies to Jericho and the Jordan Valley. Do not use the general price for Jerusalem or Gaza. Verify the price especially in the northern Jordan Valley.
+- [MAS Institute, Table 1, page 7](https://mas.ps/cached_uploads/download/2025/05/07/special-bulletin-18-arb-1746604680.pdf#page=7) lists five monthly tiers from the Electricity Regulatory Council for 2025. The `POST25` option is for historical comparison within `GEN25` only. A complete Jericho tariff table was not available. Therefore, enter the tiers manually in other areas or display consumption only.
+- The [South Electricity Company file](https://selco.ps/files/tarif.pdf) is insufficient to determine whether the tariff is in effect, the meter type, or whether tax is included. It is excluded from pricing. No particular provider is assumed for any village.
 
-للتحديث أضف سجلًا جديدًا بالحقول الموجودة في JSON دون حذف القديم. عيّن معرّفًا فريدًا ونطاق المحافظة أو معرّف التجمع والمزوّد إن كان خاصًا، وفئة residential ونوع العداد، وسعرًا بالشيكل أو شرائح متصلة، وحالة الضريبة ومصدرها وتاريخ النشر وفترة النفاذ بصيغة YYYY-MM-DD. تسجّل vat_rate كنقاط مئوية وfixed_monthly_fee كإجمالي رسوم شهرية شاملة للضريبة. القيمة null للمجهول. استخدم verified بعد التحقق فقط مع effective_from مؤكد. يفضّل المحرك المكان المحدد ثم المزوّد ثم بدء السريان الأحدث للفترة بكاملها. حافظ على CHECK حتى تتحقق من النطاق وتحدّث رمز الموقع. أعد التشغيل بعد أي تغيير. لإعادة إنتاج النسخة المنفصلة من المصنف استعمل الأمر التالي بعد حفظ نسخة من أي تعديلات محلية على النسخة المعالجة.
+To update the data, add a new record using the fields already defined in the JSON; do not delete old records. Assign a unique ID and specify the governorate scope or locality ID, and the provider if it is specific; use the `residential` category and meter type, a price in shekels or continuous tiers, tax status and source, publication date, and validity period in `YYYY-MM-DD` format. `vat_rate` is recorded in percentage points, and `fixed_monthly_fee` is the total monthly fee including tax. Use `verified` only after verification and only with a confirmed `effective_from` date. The engine prioritizes the specified location, then the provider, then the latest effective start date covering the entire period. Keep `CHECK` until the scope is verified and the locality code is updated. Restart after any change. To reproduce the separate workbook copy, use the following command after saving a copy of any local changes to the processed version.
 
 ```powershell
 .\.venv\Scripts\python.exe -c "from backend.prepare import update; update()"
 ```
 
-## الحساب
+## Calculations
 
-- الاستهلاك المباشر أو القراءة الحالية ناقص السابقة. توقّع نهاية الشهر يضرب استهلاك الشبكة حتى اليوم في مدة الفترة ويقسم على الأيام المنقضية. تكلفة المتبقي فرق تكلفتي الطاقة التراكمية.
-- طاقة الجهاز بالكيلوواط ساعة تساوي الواط × العدد × الساعات اليومية × الأيام × نسبة التشغيل ÷ 100000 عند إدخال النسبة من صفر حتى مئة. اختر الساعات الفعلية مع 100٪، أو مدة الاتصال مع نسبة التشغيل. لا تجمع طريقة الأجهزة مع قراءة العداد. راجع القدرة على ملصق الجهاز.
-- سعر الأغورة يقسم على 100. التكلفة تساوي الطاقة × سعر الوحدة، أو مجموع أجزاء الشرائح مضروبة بأسعارها. أدخل الحدود التراكمية 0 إلى 160 ثم 160 إلى 250 وهكذا مع نهاية أخيرة فارغة. لا تتكرر نقطة الحد. لا تحوّل التعرفة الشهرية إلى يومية.
-- يستخدم الخادم Decimal ويقرّب المبالغ النهائية إلى أقرب أغورة. للسعر غير الشامل تضاف ضريبة الطاقة بنسبة مئوية ثم الرسوم الشاملة. للسعر الشامل لا تضاف ضريبة ثانية. عدم إدخال الرسوم أو الضريبة المطلوبة يبقي الإجمالي مجهولًا. تُحسب توصية مستقلة بخفض مدة التشغيل ساعة أو المدة المتاحة إن قلّت، وتقارن كلفة الطاقة قبل الخفض وبعده.
-- عند إدخال الحمل المنزلي أو الأجهزة يُطرح الاستهلاك الشمسي الذاتي فقط. قراءات العداد وتوقع الشهر والنموذج تمثل طاقة مستوردة. الاستيراد الاختياري يطابق كمية الشبكة المحسوبة للتحقق. أدخل بيانات الشمس لكامل الفترة. لا تعويض للتصدير دون سعر اتفاق صريح. إن كان الرصيد أكبر من التكلفة فالرقم السالب فرق حسابي ولا يثبت استحقاق دفعة.
+- Direct consumption, or the current meter reading minus the previous reading. The end-of-month forecast multiplies grid consumption through the current day by the period length and divides it by the elapsed days. The remaining cost is the difference between the cumulative energy costs.
+- An appliance's energy in kWh equals watts × quantity × daily hours × days × operating percentage ÷ 100,000, when the percentage is entered from 0 to 100. Enter actual operating hours with 100%, or the connected duration with an operating percentage. Do not combine the appliance method with a meter reading. Check the appliance's rated power on its label.
+- Convert agoras to shekels by dividing by 100. Cost equals energy multiplied by the unit price, or the sum of the tier portions multiplied by their respective prices. Enter cumulative tier boundaries as 0 to 160, then 160 to 250, and so on, leaving the final upper limit blank. Do not count a boundary point twice. Do not convert a monthly tariff into a daily tariff.
+- The backend uses `Decimal` and rounds final amounts to the nearest agora. For a price that excludes tax, an energy tax is added as a percentage, followed by the fees including tax. For a tax-inclusive price, tax is not added a second time. If required fees or tax are not entered, the total remains unknown. A separate recommendation is calculated by reducing operating time by one hour, or by the available duration if it is shorter, and comparing energy costs before and after the reduction.
+- When entering household load or appliances, only self-consumed solar energy is deducted. Meter readings, the monthly forecast, and the model represent imported energy. Optional imported energy is matched against the calculated grid quantity for verification. Enter solar data for the full period. Exports are not credited without an explicit agreed price. If the credit is greater than the cost, the negative figure is an arithmetic difference and does not establish an entitlement to a payment.
 
-## التدريب
+## Training
 
-استخدم نسخة عمل من المصنف. أدخل في PS_Bills من الصف 7 فاتورة شبكة حقيقية لكل منزل وفترة مع household_id مجهول، period_start كتاريخ Excel، locality_id نصًا من الدليل، period_days عدد الأيام وkwh استهلاك الشبكة. أكمل خصائص المنزل المعروفة قبل التنبؤ وفق عناوين الصف 6 واستعمل نعم أو لا للحقول الثنائية. لا تضع أسماء أو أرقام حسابات أو بيانات محاكاة. أغلق المصنف وأعد التشغيل بعد التدريب.
+Use a working copy of the workbook. In `PS_Bills`, starting at row 7, enter one real grid bill for each household and period, with an anonymous `household_id`, `period_start` as an Excel date, `locality_id` as text from the directory, `period_days` as the number of days, and `kwh` as grid consumption. Complete the known household characteristics before prediction, following the row 6 headers, and use Yes or No for binary fields. Do not enter names, account numbers, or simulated data. Close the workbook and restart after training.
 
 ```powershell
 .\.venv\Scripts\python.exe -m ml.train_model
 .\.venv\Scripts\python.exe -m ml.train_model --grouped
 ```
 
-الأمر الثاني تجربة بديلة للأسر غير المشاهدة ويستبدل النموذج المحفوظ عند نجاحه. الدفتر يستخدم المسار الزمني. شرط المشروع الأولي 100 فاتورة مكتملة و6 أشهر مختلفة و5 أسر على الأقل، و60 سجل تدريب و10 تحقق على الأقل مع تباين الهدف. لا يضمن الحد تمثيل المجتمع. يفصل المسار الزمني أحدث نحو خمس تواريخ البدء ويستبعد الفترات المتداخلة. تُلائم المعالجة داخل التدريب. يقارن MAE وMSE وRMSE وR² لستة نماذج ويعيد تدريب الأقل MAE على السجلات الصالحة ويحفظ real.joblib وreal.json. بيانات التحقق استُخدمت للاختيار، ويلزم اختبار مستقل عند توفره. عند تغير البيانات أعد التدريب وتحقق من تاريخ الإصدار قبل الاعتماد عليه.
+The second command is an alternative experiment for unseen households and replaces the saved model if it succeeds. The notebook uses the time-based split. The project's initial requirement is 100 complete bills, 6 different months, and at least 5 households, with at least 60 training records and 10 validation records and variation in the target. Meeting the minimum does not guarantee that the data represents the population. The time-based split uses approximately the latest five start dates and excludes overlapping periods. Preprocessing is fitted within the training set. It compares MAE, MSE, RMSE, and R² for six models, retrains the model with the lowest MAE on valid records, and saves `real.joblib` and `real.json`. Validation data was used for model selection, so an independent test is required when available. Retrain when the data changes and check the release date before relying on the model.
 
-العرض التعليمي معطّل افتراضيًا. لتجديده استعمل الأمرين التاليين ثم فعّل مفتاح المحاكاة داخل طريقة الذكاء الاصطناعي.
+The educational demo is disabled by default. To regenerate it, run the following two commands, then enable the simulation switch in the AI method.
 
 ```powershell
 .\.venv\Scripts\python.exe -m ml.generate_demo_data
 .\.venv\Scripts\python.exe -m ml.train_model --demo
 ```
 
-ينتج 5040 سجلًا مستقلًا في data/training مع علامة is_synthetic وقوى وساعات وتكاليف قبل الضريبة وفق سيناريو GEN25. ملفات demo منفصلة. لا تمثّل المقاييس أداءً فلسطينيًا فعليًا.
+This produces 5,040 independent records in `data/training`, marked with `is_synthetic`, with appliance power, hours, and pre-tax costs based on the `GEN25` scenario. Demo files are separate. Their metrics do not represent actual Palestinian performance.
 
-## واجهة البرمجة والاختبار
+## API and testing
 
-جميع المسارات التالية تحت `/api`. راجع [Swagger](http://127.0.0.1:8000/docs) لحقول الطلب. تعيد أخطاء الإدخال 422 مع detail بالعربية.
+All the following routes are under `/api`. See [Swagger](http://127.0.0.1:8000/docs) for request fields. Input errors return status 422 with `detail` in Arabic.
 
-| الطريقة | المسارات | الغرض |
+| Method | Routes | Purpose |
 | --- | --- | --- |
-| GET | health, governorates, localities?governorate=نابلس&q=بيت | الحالة والبحث |
-| GET | tariffs, tariffs/11150920, appliances | التعرفات والأجهزة |
-| POST | calculate, predict, predict-month, appliance-consumption, recommendations | التقدير والتوفير |
-| GET | model/status, model/metrics | أضف ?demo=true للعرض |
-| GET وPOST | history | عرض وحفظ |
-| GET وPUT وDELETE | history/{id} | فتح وتحديث وحذف |
-| GET | export/csv, export/excel | تنزيل السجل |
+| GET | `health`, `governorates`, `localities?governorate=نابلس&q=بيت` | Status and search |
+| GET | `tariffs`, `tariffs/11150920`, `appliances` | Tariffs and appliances |
+| POST | `calculate`, `predict`, `predict-month`, `appliance-consumption`, `recommendations` | Estimation and savings |
+| GET | `model/status`, `model/metrics` | Add `?demo=true` for the demo |
+| GET and POST | `history` | View and save |
+| GET, PUT, and DELETE | `history/{id}` | Open, update, and delete |
+| GET | `export/csv`, `export/excel` | Download the history |
 
 ```json
 {"mode":"direct","location_id":"11150920","kwh":300,"tariff":"reference","vat":0,"fees":0}
@@ -127,11 +127,7 @@ tests/                    اختبارات الخادم والتعلم والم�
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-اختبارات المتصفح الإضافية تستخدم Edge وNode.js وبيانات العرض المدرّبة. تنشئ قاعدة مؤقتة ومنفذًا مستقلًا. يلزم تثبيت أداة الاختبار مرة واحدة.
+Additional browser tests use Edge, Node.js, and trained demo data. They create a temporary database and use a separate port. The test tool must be installed once.
 
 ```powershell
 npm.cmd install --prefix .qa playwright-core
-.\.venv\Scripts\python.exe -m tests.browser
-```
-
-الحساب تقديري. لا يعالج تغيّر تعرفة داخل الفترة أو سياسات مقاصة تلقائية أو انقطاعات مستقبلية. قد يتأثر التوقع الشهري بتغير السلوك أو ساعات توافر الكهرباء. لا يُستعمل وصف المنزل لإضافة معاملات تقديرية غير مقاسة.
