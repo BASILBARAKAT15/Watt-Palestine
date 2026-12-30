@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>واط فلسطين | Watt Palestine</title>
+    <link rel="icon" href="/ui/assets/logo.svg" />
+    <link rel="stylesheet" href="/ui/style.css" />
+    <script type="module" src="/ui/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/"
+          ><img src="/ui/assets/logo.svg" width="43" alt="" />واط فلسطين</a
+        >
+        <nav>
+          <button data-action="calc" class="active" data-i="calc">
+            الحاسبة</button
+          ><button data-action="devices" data-i="plug">الأجهزة</button
+          ><button data-action="history" data-i="history">المحفوظات</button
+          ><button data-action="rates" data-i="receipt">
+            التعرفة الكهربائية</button
+          ><button data-action="model" data-i="chart">أداء النموذج</button>
+        </nav>
+        <button data-action="help" class="soft" data-i="help">
+          كيف يعمل التوقع؟
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>توقّع فاتورة الكهرباء في فلسطين</h1>
+          <p>
+            أدخل بيانات منزلك واحصل على تقدير لاستهلاك الكهرباء وتكلفتها الشهرية
+            بالشيكل.
+          </p>
+        </div>
+        <button class="outline" data-action="example" data-i="spark">
+          جرّب مثال نابلس
+        </button>
+      </div>
+      <div id="warnings"></div>
+      <div class="layout">
+        <form id="form" class="card" novalidate>
+          <section>
+            <div class="row">
+              <h2 data-i="home">بيانات المنزل</h2>
+              <button type="button" data-action="reset" data-i="reset">
+                إعادة ضبط
+              </button>
+            </div>
+            <div class="fields">
+              <label
+                >المحافظة
+                <div class="combo">
+                  <input
+                    id="gov"
+                    placeholder="اختر المحافظة"
+                    autocomplete="off"
+                  />
+                  <div></div></div
+              ></label>
+              <label
+                >المدينة أو القرية
+                <div class="combo">
+                  <input
+                    id="local"
+                    placeholder="اختر التجمّع"
+                    autocomplete="off"
+                  />
+                  <div></div></div
+              ></label>
+              <div id="placeNote" class="full hint"></div>
+              <label>الشهر<select id="month"></select></label
+              ><label>السنة<input id="year" inputmode="numeric" /></label>
+            </div>
+            <details id="house">
+              <summary>تفاصيل السكن والأسرة <small>اختياري</small></summary>
+              <div class="fields" id="extra"></div>
+            </details>
+          </section>
+          <section>
+            <h2 data-i="bolt">بيانات الكهرباء</h2>
+            <div class="fields">
+              <label
+                >نوع العداد<select id="meter">
+                  <option value="prepaid">مسبق الدفع</option>
+                  <option value="postpaid">فاتورة شهرية</option>
+                  <option value="other">أخرى</option>
+                </select></label
+              >
+              <label
+                >مصدر التعرفة<select id="tariff">
+                  <option value="manual">سعر المزوّد يدويًا</option>
+                  <option value="tiers" hidden>شرائح يدوية</option>
+                  <option value="reference">مرجع 2025</option>
+                  <option value="verified">تعرفة موثّقة للفترة</option>
+                </select></label
+              >
+              <label id="priceRow"
+                >سعر الكيلوواط ساعة
+                <div class="unit">
+                  <input
+                    id="price"
+                    inputmode="decimal"
+                    placeholder="أدخل السعر"
+                  /><select aria-label="وحدة السعر" id="unit">
+                    <option value="ILS">₪</option>
+                    <option value="agorot">أغورة</option>
+                  </select>
+                </div></label
+              >
+              <label
+                >مدة الفاتورة (يوم)<select id="period_days">
+                  <option>28</option>
+                  <option>29</option>
+                  <option selected>30</option>
+                  <option>31</option>
+                </select></label
+              >
+              <div class="full" id="tariffNote"></div>
+              <div class="full" id="tierBox" hidden>
+                <p>
+                  الشرائح الشهرية بالشيكل لكل كيلوواط ساعة. اترك النهاية الأخيرة
+                  فارغة.
+                </p>
+                <div id="tiers"></div>
+                <button type="button" data-action="tier">＋ إضافة شريحة</button>
+              </div>
+            </div>
+            <details id="costs">
+              <summary>الضريبة والرسوم ومزوّد الكهرباء</summary>
+              <div class="fields">
+                <label
+                  >نسبة الضريبة (%)<input
+                    id="vat"
+                    inputmode="decimal"
+                    placeholder="غير معروفة"
+                /></label>
+                <label
+                  >الرسوم الإضافية (₪)<input
+                    id="fees"
+                    inputmode="decimal"
+                    placeholder="غير معروفة"
+                /></label>
+                <label
+                  >مزوّد الكهرباء<input
+                    id="provider"
+                    maxlength="100"
+                    placeholder="اسم المزوّد"
+                /></label>
+                <label class="switch"
+                  ><input type="checkbox" id="inclusive" />هل السعر شامل
+                  الضريبة؟</label
+                >
+              </div>
+              <p>
+                الرسوم شهرية وشاملة للضريبة. أدخل صفرًا فقط عند التأكد من عدم
+                وجود ضريبة أو رسوم.
+              </p>
+            </details>
+          </section>
+          <section>
+            <h2 data-i="spark">طريقة التوقع</h2>
+            <div class="modes">
+              <button type="button" data-mode="direct" data-i="meter">
+                الاستهلاك</button
+              ><button type="button" data-mode="month" data-i="calendar">
+                نهاية الشهر</button
+              ><button type="button" data-mode="devices" data-i="plug">
+                الأجهزة</button
+              ><button type="button" data-mode="ml" data-i="spark">
+                الذكاء الاصطناعي
+              </button>
+            </div>
+            <h3 id="modeTitle"></h3>
+            <div id="usage" class="fields">
+              <label id="quantity"
+                ><span>الاستهلاك الشهري (kWh)</span
+                ><input id="kwh" inputmode="decimal" placeholder="مثال 300"
+              /></label>
+              <label id="elapsedRow"
+                >الأيام المنقضية<input id="elapsed" inputmode="numeric"
+              /></label>
+              <label id="readSwitch" class="switch"
+                ><input type="checkbox" id="readings" />استخدام قراءتي
+                العداد</label
+              >
+              <label class="reading"
+                >القراءة السابقة<input id="previous" inputmode="decimal"
+              /></label>
+              <label class="reading"
+                >القراءة الحالية<input id="current" inputmode="decimal"
+              /></label>
+            </div>
+            <div id="deviceBox">
+              <h3>الأجهزة والتدفئة</h3>
+              <p>
+                القدرات تقريبية. أدخل ساعات التشغيل الفعلية أو اضبط نسبة التشغيل
+                للأجهزة المتقطعة. راجع التكرار قبل الحساب.
+              </p>
+              <div id="devices"></div>
+              <div class="row">
+                <select aria-label="الجهاز" id="catalog"></select
+                ><button type="button" class="soft" data-action="add">
+                  ＋ إضافة جهاز
+                </button>
+              </div>
+            </div>
+            <div id="ai">
+              <label class="switch"
+                ><input type="checkbox" id="demo" />وضع تجريبي باستخدام بيانات
+                محاكاة</label
+              >
+              <div id="aiNote"></div>
+            </div>
+          </section>
+          <section>
+            <div class="row">
+              <h2 data-i="sun">الطاقة الشمسية</h2>
+              <label class="switch"
+                ><input id="solar" type="checkbox" aria-label="الطاقة الشمسية"
+              /></label>
+            </div>
+            <div id="solarBox" hidden>
+              <p>
+                أدخل كميات الفترة كاملةً. القراءات والتوقع الشهري والنموذج تمثل
+                طاقة الشبكة ولا يُخصم الإنتاج منها مجددًا.
+              </p>
+              <div class="fields" id="sunFields"></div>
+              <label id="gridFlag" class="switch"
+                ><input type="checkbox" id="grid_input" />قيمة الاستهلاك من عداد
+                الشبكة</label
+              >
+            </div>
+          </section>
+          <section>
+            <div class="error" id="error" role="alert"></div>
+            <button class="primary" data-i="calc">احسب الفاتورة</button>
+          </section>
+        </form>
+        <aside>
+          <article class="hero">
+            <div class="scene">
+              <div id="headline">الفاتورة الشهرية المتوقعة</div>
+              <div id="amount" dir="ltr">— <small>₪</small></div>
+              <div id="where"></div>
+            </div>
+            <div class="stats">
+              <div>
+                <span data-i="bolt">الاستهلاك</span><b id="consumption">—</b>
+              </div>
+              <div><span data-i="receipt">التعرفة</span><b id="rate">—</b></div>
+              <div>
+                <span data-i="spark">طريقة التوقع</span><b id="method">—</b>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="save" data-action="save" data-i="bookmark" disabled>
+                حفظ التوقع</button
+              ><button
+                data-action="print"
+                id="print"
+                aria-label="طباعة التقرير"
+                data-i="print"
+                disabled
+              ></button>
+            </div>
+          </article>
+          <div id="notices" aria-live="polite"></div>
+          <article class="card report">
+            <h2 data-i="receipt">تفاصيل الفاتورة</h2>
+            <div id="bill"></div>
+            <div id="projection"></div>
+          </article>
+          <article class="card report" id="donutCard">
+            <h2 data-i="pie">توزيع استهلاك الأجهزة</h2>
+            <div id="donut"></div>
+          </article>
+          <article class="card report">
+            <h2 data-i="chart">مقارنة استهلاك الفصول</h2>
+            <div id="seasons"></div>
+          </article>
+          <article class="card report">
+            <h2 data-i="trend">الاستهلاك الشهري</h2>
+            <div id="line"></div>
+          </article>
+          <article class="card report">
+            <h2 data-i="bulb">نصائح لتوفير الكهرباء</h2>
+            <div id="tips"></div>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div class="row">
+        <h2 id="dialogTitle"></h2>
+        <button data-action="close" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

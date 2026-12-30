@@ -1,0 +1,103 @@
+[
+  {
+    "tariff_id": "GEN25",
+    "governorate": null,
+    "locality_id": null,
+    "locality_name": null,
+    "electricity_provider": null,
+    "meter_type": "prepaid",
+    "customer_category": "residential",
+    "tariff_type": "flat",
+    "price_per_kwh_ils": 0.5551,
+    "minimum_kwh": 0,
+    "maximum_kwh": null,
+    "fixed_monthly_fee": null,
+    "vat_rate": null,
+    "vat_included": false,
+    "publication_date": "2025-03-10",
+    "effective_from": null,
+    "effective_until": null,
+    "source_name": "وفا عن سلطة الطاقة",
+    "source_url": "https://www.wafa.ps/Pages/Details/116651",
+    "verification_status": "historical",
+    "last_verified_date": "2026-12-30",
+    "notes": "مرجع تاريخي مرتبط برمز الموقع في المصنف فقط",
+    "tiers": []
+  },
+  {
+    "tariff_id": "JER25",
+    "governorate": "أريحا والأغوار",
+    "locality_id": null,
+    "locality_name": null,
+    "electricity_provider": null,
+    "meter_type": "prepaid",
+    "customer_category": "residential",
+    "tariff_type": "flat",
+    "price_per_kwh_ils": 0.5057,
+    "minimum_kwh": 0,
+    "maximum_kwh": null,
+    "fixed_monthly_fee": null,
+    "vat_rate": null,
+    "vat_included": false,
+    "publication_date": "2025-03-10",
+    "effective_from": null,
+    "effective_until": null,
+    "source_name": "وفا عن سلطة الطاقة",
+    "source_url": "https://www.wafa.ps/Pages/Details/116651",
+    "verification_status": "historical",
+    "last_verified_date": "2026-12-30",
+    "notes": "مرجع تاريخي مرتبط برمز الموقع في المصنف فقط",
+    "tiers": []
+  },
+  {
+    "tariff_id": "POST25",
+    "governorate": null,
+    "locality_id": null,
+    "locality_name": null,
+    "electricity_provider": null,
+    "meter_type": "postpaid",
+    "customer_category": "residential",
+    "tariff_type": "tiered",
+    "price_per_kwh_ils": null,
+    "minimum_kwh": 0,
+    "maximum_kwh": null,
+    "fixed_monthly_fee": null,
+    "vat_rate": null,
+    "vat_included": false,
+    "publication_date": null,
+    "effective_from": null,
+    "effective_until": null,
+    "source_name": "معهد ماس، جدول 1 عن مجلس تنظيم الكهرباء، 2025",
+    "source_url": "https://mas.ps/cached_uploads/download/2025/05/07/special-bulletin-18-arb-1746604680.pdf#page=7",
+    "verification_status": "historical",
+    "last_verified_date": "2026-12-30",
+    "notes": "مقارنة تاريخية شهرية فقط لمناطق GEN25، يلزم التحقق من الموزع",
+    "tiers": [
+      {
+        "start": 0,
+        "end": 160,
+        "price": 0.5103
+      },
+      {
+        "start": 160,
+        "end": 250,
+        "price": 0.55
+      },
+      {
+        "start": 250,
+        "end": 400,
+        "price": 0.6344
+      },
+      {
+        "start": 400,
+        "end": 600,
+        "price": 0.6782
+      },
+      {
+        "start": 600,
+        "end": null,
+        "price": 0.7498
+      }
+    ]
+  }
+]

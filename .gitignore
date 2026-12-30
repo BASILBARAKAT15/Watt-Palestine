@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite*
+*.xlsx
+*.joblib
+ml/models/*.json
+.ipynb_checkpoints/
+*.log
+.qa/
+.ruff_cache/
+*.ipynb
+!notebooks/Watt_Palestine_ML.ipynb
